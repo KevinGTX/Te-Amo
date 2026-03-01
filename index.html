@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felices 8 Meses ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #ffd6e8, #ffe6f2, #fddde6);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    h1 {
+        color: #ff8fb1;
+        font-size: 24px;
+        padding: 20px;
+    }
+
+    .album {
+        width: 90%;
+        max-width: 350px;
+        margin: 20px 0;
+    }
+
+    .album img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        transition: opacity 0.5s ease;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        background-color: #ffb3c6;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .final-message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #d63384;
+        padding: 15px;
+        display: none;
+    }
+
+    @media (min-width: 600px) {
+        h1 {
+            font-size: 30px;
+        }
+    }
+    .hearts-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<h1 id="mainMessage">
+  Felices 8 meses mi amor &lt;3, te amo con todo mi corazón
+</h1>
+
+<div class="album">
+    <img id="photo" src="pau.jpeg" alt="foto romántica">
+</div>
+
+<button id="loveButton">Te amo ❤️</button>
+<audio id="bgMusic" src="LaGloriaEresTu.mp3" loop></audio>
+<div class="hearts-container"></div>
+
+<div class="final-message" id="finalMessage">
+    Gracias por estos 8 meses tan hermosos a tu lado.  
+    Eres mi lugar favorito en el mundo, mi paz, mi felicidad y mi rayito de sol al despertar.  
+    Te amo más de lo que las palabras pueden explicar 💖
+</div>
+
+<script>
+    const images = [
+        "pau.jpeg",
+        "pau2.jpeg",
+        "pau3.jpeg",
+        "pau4.jpeg",
+        "pau5.jpeg",
+        "pau6.jpeg",
+        "pau7.jpeg",
+        "pau8.jpeg",
+        "pau9.jpeg",
+        "pau10.jpeg"
+    ];
+
+    let currentIndex = 0;
+    const messages = [
+  "Felices 8 meses mi amor <3, te amo con todo mi corazón",
+  "Gracias por cada momento tan bonito contigo 💕",
+  "Tienes un corazon de oro.\n Cada momento contigo lo atesoro en el mio, porque recuerda que soy un cofre y tu mi tesoro✨",
+  "Contigo todo es más bonito 💕",
+  "No cambiaría nada de lo que vivimos 💗",
+  "No imagino mis dias con tu ausencia, te has vuelto parte de mi ❤️",
+  "No soy especial por amarte, lo soy porque tu me amas.",
+  "Cuando mi cuerpo se vea reducido a huesos, de los restos de mi estomago volarán las mariposas que nacieron de la primera vez que te vi 💗",
+  "Ese niño y yo te damos las gracias por tanto amor, te amamos mi niña"
+  
+];
+
+    const photo = document.getElementById("photo");
+    const button = document.getElementById("loveButton");
+    const finalMessage = document.getElementById("finalMessage");
+    const heartsContainer = document.querySelector(".hearts-container");
+    const mainMessage = document.getElementById("mainMessage");
+    const music = document.getElementById("bgMusic");
+
+    function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+button.addEventListener("click", () => {
+
+    // Primera vez que empieza todo
+    if (currentIndex === 0 && !button.classList.contains("restart")) {
+        music.play();
+        setInterval(createHeart, 300);
+    }
+
+    // Si está en modo reinicio
+    if (button.classList.contains("restart")) {
+
+        currentIndex = 0;
+
+        photo.src = images[0];
+        mainMessage.textContent = messages[0];
+
+        button.textContent = "Te amo ❤️";
+        button.style.backgroundColor = "#ffb3c6";
+        button.classList.remove("restart");
+
+        finalMessage.style.display = "none";
+
+        return;
+    }
+
+    // Mientras haya imágenes
+    if (currentIndex < images.length - 1) {
+
+        currentIndex++;
+
+        photo.style.opacity = 0;
+        setTimeout(() => {
+            photo.src = images[currentIndex];
+            photo.style.opacity = 1;
+        }, 300);
+
+        mainMessage.textContent = messages[currentIndex];
+
+    } else {
+
+        // Última pantalla romántica
+        mainMessage.textContent = "Eres el amor de mi vida y siempre lo serás. Mi mayor anhelo son solo 12 uvas. Ya el deseo se cumplio 💖";
+
+        button.style.backgroundColor = "#ff1493";
+        button.textContent = "Una vez no es suficiente 💕";
+        button.classList.add("restart");
+
+        finalMessage.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>
